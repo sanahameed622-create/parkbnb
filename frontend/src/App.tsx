@@ -4,12 +4,15 @@ import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { AIAssistantDrawer } from './components/ai/AIAssistantDrawer';
+import { FloatingAIWidget } from './components/ai/FloatingAIWidget';
 
 // Pages
 import { HomePage } from './pages/public/HomePage';
 import { SearchPage } from './pages/public/SearchPage';
 import { ListingDetailPage } from './pages/public/ListingDetailPage';
 import { HowItWorksPage } from './pages/public/HowItWorksPage';
+import { LoginPage } from './pages/auth/LoginPage';
+import { RegisterPage } from './pages/auth/RegisterPage';
 import { GuestDashboardPage } from './pages/guest/GuestDashboardPage';
 import { HostDashboardPage } from './pages/host/HostDashboardPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
@@ -89,6 +92,14 @@ export const App: React.FC = () => {
                 path="/how-it-works" 
                 element={<HowItWorksPage />} 
               />
+              <Route 
+                path="/login" 
+                element={<LoginPage />} 
+              />
+              <Route 
+                path="/register" 
+                element={<RegisterPage />} 
+              />
               
               {/* Stakeholder Portals */}
               <Route 
@@ -109,7 +120,10 @@ export const App: React.FC = () => {
           {/* Universal Footer */}
           <Footer />
 
-          {/* Slide-out Sandboxed AI Concierge */}
+          {/* Floating AI Parking Finder Widget (Always Available) */}
+          <FloatingAIWidget onOpen={() => setIsAIOpen(true)} />
+
+          {/* Slide-out Friendly AI Parking Concierge */}
           <AIAssistantDrawer 
             isOpen={isAIOpen} 
             onClose={() => setIsAIOpen(false)} 
