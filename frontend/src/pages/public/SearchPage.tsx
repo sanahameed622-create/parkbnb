@@ -50,8 +50,13 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNewBooking }) => {
       sort_by: sortBy,
     })
       .then((data) => {
-        if (isMounted && data.length > 0) {
-          setRawSpaces(data);
+        if (isMounted) {
+          const spaceMap = new Map<string, ParkingSpace>();
+          MOCK_SPACES.forEach(s => spaceMap.set(s.id, s));
+          if (Array.isArray(data)) {
+            data.forEach(s => spaceMap.set(s.id, s));
+          }
+          setRawSpaces(Array.from(spaceMap.values()));
         }
       })
       .catch((err) => {

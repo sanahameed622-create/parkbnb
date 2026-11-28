@@ -34,8 +34,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAI, onNewBooking }) =>
     let isMounted = true;
     api.spaces.search()
       .then((data) => {
-        if (isMounted && data.length > 0) {
-          setSpaces(data);
+        if (isMounted) {
+          const spaceMap = new Map<string, ParkingSpace>();
+          MOCK_SPACES.forEach(s => spaceMap.set(s.id, s));
+          if (Array.isArray(data)) {
+            data.forEach(s => spaceMap.set(s.id, s));
+          }
+          setSpaces(Array.from(spaceMap.values()));
         }
       })
       .catch((err) => {
