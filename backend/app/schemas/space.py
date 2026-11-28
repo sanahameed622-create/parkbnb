@@ -24,10 +24,10 @@ class ParkingSpaceBase(BaseModel):
     description: str
     space_type: str = "DRIVEWAY"
     address_street: str
-    address_city: str = "Bahawalpur"
+    address_city: str = "Lahore"
     address_state: str = "Punjab"
-    latitude: float
-    longitude: float
+    latitude: Optional[float] = 31.5204
+    longitude: Optional[float] = 74.3587
     hourly_rate: float
     daily_rate: Optional[float] = None
     clearance_height_meters: Optional[float] = None

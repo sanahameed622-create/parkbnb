@@ -59,12 +59,18 @@ def search_spaces(
 ):
     query = db.query(ParkingSpace).filter(ParkingSpace.status == "ACTIVE") # BR-02
 
-    if location:
-        query = query.filter(
-            (ParkingSpace.address_city.ilike(f"%{location}%")) |
-            (ParkingSpace.address_street.ilike(f"%{location}%")) |
-            (ParkingSpace.title.ilike(f"%{location}%"))
+    if location and location.strip():
+        loc_term = location.strip()
+        filtered_query = query.filter(
+            (ParkingSpace.address_city.ilike(f"%{loc_term}%")) |
+            (ParkingSpace.address_street.ilike(f"%{loc_term}%")) |
+            (ParkingSpace.address_state.ilike(f"%{loc_term}%")) |
+            (ParkingSpace.title.ilike(f"%{loc_term}%")) |
+            (ParkingSpace.description.ilike(f"%{loc_term}%"))
         )
+        # If matches exist for location, use them. If none found yet, return all active spaces as suggestions
+        if filtered_query.count() > 0:
+            query = filtered_query
 
     if space_type and space_type != "ALL":
         query = query.filter(ParkingSpace.space_type == space_type)

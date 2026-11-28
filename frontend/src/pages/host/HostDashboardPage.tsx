@@ -53,6 +53,8 @@ export const HostDashboardPage: React.FC<HostDashboardPageProps> = ({ onAddNewSp
   // New Space Form State
   const [newTitle, setNewTitle] = useState('');
   const [newAddress, setNewAddress] = useState('');
+  const [newCity, setNewCity] = useState('');
+  const [newState, setNewState] = useState('');
   const [newRate, setNewRate] = useState(160);
   const [newType, setNewType] = useState<SpaceType>('DRIVEWAY');
   const [newDescription, setNewDescription] = useState('');
@@ -113,12 +115,32 @@ export const HostDashboardPage: React.FC<HostDashboardPageProps> = ({ onAddNewSp
     e.preventDefault();
     setIsSubmitting(true);
 
+    const CITY_COORDS: Record<string, [number, number]> = {
+      'lahore': [31.5204, 74.3587],
+      'karachi': [24.8607, 67.0011],
+      'islamabad': [33.6844, 73.0479],
+      'rawalpindi': [33.5960, 73.0538],
+      'faisalabad': [31.4187, 73.0791],
+      'multan': [30.1984, 71.4687],
+      'dubai': [25.2048, 55.2708],
+      'london': [51.5074, -0.1278],
+      'new york': [40.7128, -74.0060],
+    };
+    const cKey = (newCity || 'Lahore').toLowerCase().trim();
+    const baseC = CITY_COORDS[cKey] || [31.5204, 74.3587];
+    const calcLat = baseC[0] + (Math.random() * 0.02 - 0.01);
+    const calcLng = baseC[1] + (Math.random() * 0.02 - 0.01);
+
     try {
       const created = await api.spaces.create({
         title: newTitle || 'Private Residential Driveway',
         description: newDescription || 'Spacious, secure, gated driveway available for rent.',
         space_type: newType,
-        address_street: newAddress || 'Gulberg Avenue',
+        address_street: newAddress || 'Main Boulevard',
+        address_city: newCity || 'Lahore',
+        address_state: newState || 'Punjab',
+        latitude: calcLat,
+        longitude: calcLng,
         hourly_rate: Number(newRate),
       });
 
@@ -127,6 +149,8 @@ export const HostDashboardPage: React.FC<HostDashboardPageProps> = ({ onAddNewSp
       setIsWizardOpen(false);
       setNewTitle('');
       setNewAddress('');
+      setNewCity('');
+      setNewState('');
       setNewDescription('');
     } catch (err: any) {
       console.warn('API space create fallback to client:', err);
@@ -139,11 +163,11 @@ export const HostDashboardPage: React.FC<HostDashboardPageProps> = ({ onAddNewSp
         title: newTitle || 'Private Residential Driveway',
         description: newDescription || 'Spacious, secure, gated driveway available for rent.',
         spaceType: newType,
-        addressStreet: newAddress || 'Gulberg Avenue',
-        addressCity: 'Bahawalpur',
-        addressState: 'Punjab',
-        latitude: 29.3900 + (Math.random() * 0.02 - 0.01),
-        longitude: 71.6800 + (Math.random() * 0.02 - 0.01),
+        addressStreet: newAddress || 'Main Boulevard',
+        addressCity: newCity || 'Lahore',
+        addressState: newState || 'Punjab',
+        latitude: calcLat,
+        longitude: calcLng,
         hourlyRate: Number(newRate),
         dailyRate: Number(newRate) * 8,
         status: 'PENDING',
@@ -163,6 +187,9 @@ export const HostDashboardPage: React.FC<HostDashboardPageProps> = ({ onAddNewSp
       setIsWizardOpen(false);
       setNewTitle('');
       setNewAddress('');
+      setNewCity('');
+      setNewState('');
+      setNewDescription('');
     } finally {
       setIsSubmitting(false);
     }
@@ -480,11 +507,35 @@ export const HostDashboardPage: React.FC<HostDashboardPageProps> = ({ onAddNewSp
                 <input 
                   type="text" 
                   required
-                  placeholder="Street name, landmark, gate number" 
+                  placeholder="Street name, building, or gate number" 
                   value={newAddress}
                   onChange={(e) => setNewAddress(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none"
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">City</label>
+                  <input 
+                    type="text" 
+                    required
+                    placeholder="e.g. Lahore, Karachi, Islamabad, Dubai..." 
+                    value={newCity}
+                    onChange={(e) => setNewCity(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">State / Province / Region</label>
+                  <input 
+                    type="text" 
+                    placeholder="e.g. Punjab, Sindh, Federal..." 
+                    value={newState}
+                    onChange={(e) => setNewState(e.target.value)}
+                    className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div>

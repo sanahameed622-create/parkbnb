@@ -114,13 +114,50 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAI, onNewBooking }) =>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {spaces.slice(0, 3).map((space) => (
+          {spaces.slice(0, 6).map((space) => (
             <SpaceCard 
               key={space.id} 
               space={space} 
               onBookNow={(sp) => setSelectedSpaceForBooking(sp)}
-              featured={space.id === 'sp-1'}
+              featured={space.id === 'sp-lhr-1' || space.id === 'sp-1'}
             />
+          ))}
+        </div>
+      </section>
+
+      {/* Popular Cities Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-bold text-parkbnb-emerald uppercase tracking-wider">Anywhere, Nationwide & Global</span>
+          <h2 className="text-2xl sm:text-3xl font-black text-parkbnb-navy">Explore Parking in Major Cities</h2>
+          <p className="text-sm text-slate-500 mt-1">From commercial business centers to airport shuttles, discover reserved parking spots wherever you travel.</p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          {[
+            { name: 'Lahore', count: 'Gulberg • DHA • Airport', img: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=300&auto=format&fit=crop&q=80' },
+            { name: 'Karachi', count: 'Clifton • PECHS • DHA', img: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=300&auto=format&fit=crop&q=80' },
+            { name: 'Islamabad', count: 'Blue Area • F-7 • Centaurus', img: 'https://images.unsplash.com/photo-1608493183570-36940d9e8df9?w=300&auto=format&fit=crop&q=80' },
+            { name: 'Rawalpindi', count: 'Saddar • Cantt Station', img: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=300&auto=format&fit=crop&q=80' },
+            { name: 'Dubai', count: 'Business Bay • Downtown', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=300&auto=format&fit=crop&q=80' },
+            { name: 'London', count: 'Westminster • Victoria', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=300&auto=format&fit=crop&q=80' },
+          ].map((city) => (
+            <Link
+              key={city.name}
+              to={`/search?location=${encodeURIComponent(city.name)}`}
+              className="group relative rounded-2xl overflow-hidden shadow-card border border-slate-200/80 aspect-[4/5] flex flex-col justify-end p-4 transition-transform hover:-translate-y-1 hover:shadow-lg"
+            >
+              <img 
+                src={city.img} 
+                alt={city.name}
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-parkbnb-navy/90 via-parkbnb-navy/40 to-transparent" />
+              <div className="relative z-10 text-white">
+                <p className="font-extrabold text-base">{city.name}</p>
+                <p className="text-[10px] text-emerald-300 font-medium truncate">{city.count}</p>
+              </div>
+            </Link>
           ))}
         </div>
       </section>

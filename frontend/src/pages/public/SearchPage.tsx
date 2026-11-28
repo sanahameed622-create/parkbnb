@@ -25,11 +25,11 @@ interface SearchPageProps {
 
 export const SearchPage: React.FC<SearchPageProps> = ({ onNewBooking }) => {
   const [searchParams] = useSearchParams();
-  const initialLocation = searchParams.get('location') || 'Bahawalpur';
+  const initialLocation = searchParams.get('location') || '';
   
   const [viewMode, setViewMode] = useState<'SPLIT' | 'LIST' | 'MAP'>('SPLIT');
   const [selectedSpaceType, setSelectedSpaceType] = useState<string>('ALL');
-  const [maxPrice, setMaxPrice] = useState<number>(300);
+  const [maxPrice, setMaxPrice] = useState<number>(800);
   const [onlyEV, setOnlyEV] = useState<boolean>(false);
   const [onlyCovered, setOnlyCovered] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<'PRICE_ASC' | 'PRICE_DESC' | 'RATING'>('PRICE_ASC');
@@ -40,8 +40,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNewBooking }) => {
 
   useEffect(() => {
     let isMounted = true;
+    const locParam = (initialLocation && initialLocation !== 'All Cities') ? initialLocation : undefined;
     api.spaces.search({
-      location: initialLocation === 'Bahawalpur' ? undefined : initialLocation,
+      location: locParam,
       space_type: selectedSpaceType !== 'ALL' ? selectedSpaceType : undefined,
       max_price: maxPrice,
       ev_charging: onlyEV || undefined,
@@ -61,7 +62,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNewBooking }) => {
 
   // Filter & Sort Logic
   const filteredSpaces = useMemo(() => {
-    return rawSpaces.filter((space) => {
+    let result = rawSpaces.filter((space) => {
       if (selectedSpaceType !== 'ALL' && space.spaceType !== selectedSpaceType) {
         return false;
       }
@@ -75,13 +76,30 @@ export const SearchPage: React.FC<SearchPageProps> = ({ onNewBooking }) => {
         return false;
       }
       return true;
-    }).sort((a, b) => {
+    });
+
+    // Location matching if provided
+    if (initialLocation && initialLocation !== 'All Cities') {
+      const q = initialLocation.toLowerCase().trim();
+      const matched = result.filter(s => 
+        s.addressCity.toLowerCase().includes(q) ||
+        s.addressStreet.toLowerCase().includes(q) ||
+        s.title.toLowerCase().includes(q) ||
+        s.description.toLowerCase().includes(q) ||
+        s.addressState.toLowerCase().includes(q)
+      );
+      if (matched.length > 0) {
+        result = matched;
+      }
+    }
+
+    return result.sort((a, b) => {
       if (sortBy === 'PRICE_ASC') return a.hourlyRate - b.hourlyRate;
       if (sortBy === 'PRICE_DESC') return b.hourlyRate - a.hourlyRate;
       if (sortBy === 'RATING') return b.averageRating - a.averageRating;
       return 0;
     });
-  }, [rawSpaces, selectedSpaceType, maxPrice, onlyEV, onlyCovered, sortBy]);
+  }, [rawSpaces, initialLocation, selectedSpaceType, maxPrice, onlyEV, onlyCovered, sortBy]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">

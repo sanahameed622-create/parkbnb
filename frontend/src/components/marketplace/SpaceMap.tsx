@@ -46,7 +46,9 @@ const MapBoundsController: React.FC<{ spaces: ParkingSpace[] }> = ({ spaces }) =
   const map = useMap();
 
   useEffect(() => {
-    if (spaces.length > 0) {
+    if (spaces.length === 1) {
+      map.flyTo([spaces[0].latitude, spaces[0].longitude], 14, { duration: 0.8 });
+    } else if (spaces.length > 1) {
       const bounds = L.latLngBounds(spaces.map(s => [s.latitude, s.longitude]));
       map.fitBounds(bounds, { padding: [50, 50], maxZoom: 14 });
     }
@@ -59,8 +61,8 @@ export const SpaceMap: React.FC<SpaceMapProps> = ({
   spaces, 
   selectedSpaceId, 
   onSelectSpace,
-  center = [29.3956, 71.6836], // Default Bahawalpur Center
-  zoom = 13 
+  center = [31.5204, 74.3587], // Default Central Hub
+  zoom = 11 
 }) => {
   return (
     <div className="w-full h-full min-h-[400px] relative rounded-3xl overflow-hidden shadow-card border border-slate-200">
