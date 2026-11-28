@@ -150,31 +150,31 @@ export const AIAssistantDrawer: React.FC<AIAssistantDrawerProps> = ({
     setIsTyping(true);
 
     try {
-      // First attempt backend AI endpoint
-      const res = await api.ai.chat(userText);
-      let recommendedSpaces: ParkingSpace[] | undefined = undefined;
-      if (res.data?.spaces && Array.isArray(res.data.spaces) && res.data.spaces.length > 0) {
-        recommendedSpaces = res.data.spaces.map(mapSpace);
-      } else {
-        const smart = getSmartResponse(userText);
-        recommendedSpaces = smart.spaces;
+      const smart = getSmartResponse(userText);
+      let finalReply = smart.reply;
+      let finalSpaces = smart.spaces;
+
+      try {
+        const res = await api.ai.chat(userText);
+        if (res && res.data?.spaces && Array.isArray(res.data.spaces) && res.data.spaces.length > 0) {
+          const cityQuery = userText.toLowerCase();
+          const backendHasCityMatch = res.data.spaces.some((s: any) => 
+            s.address_city && cityQuery.includes(s.address_city.toLowerCase())
+          );
+          if (backendHasCityMatch) {
+            finalSpaces = res.data.spaces.map(mapSpace);
+            finalReply = res.reply;
+          }
+        }
+      } catch {
+        // Fall back seamlessly to local smart response
       }
 
       const assistantMsg: Message = {
         id: `a-${Date.now()}`,
         sender: 'ASSISTANT',
-        text: res.reply || getSmartResponse(userText).reply,
-        recommendedSpaces,
-      };
-      setMessages((prev) => [...prev, assistantMsg]);
-    } catch {
-      // Friendly local instant smart matching
-      const smart = getSmartResponse(userText);
-      const assistantMsg: Message = {
-        id: `a-${Date.now()}`,
-        sender: 'ASSISTANT',
-        text: smart.reply,
-        recommendedSpaces: smart.spaces,
+        text: finalReply,
+        recommendedSpaces: finalSpaces,
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } finally {
