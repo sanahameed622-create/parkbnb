@@ -140,12 +140,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAI, onNewBooking }) =>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
-            { name: 'Lahore', count: 'Gulberg • DHA • Airport', img: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=300&auto=format&fit=crop&q=80' },
-            { name: 'Karachi', count: 'Clifton • PECHS • DHA', img: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=300&auto=format&fit=crop&q=80' },
-            { name: 'Islamabad', count: 'Blue Area • F-7 • Centaurus', img: 'https://images.unsplash.com/photo-1608493183570-36940d9e8df9?w=300&auto=format&fit=crop&q=80' },
-            { name: 'Rawalpindi', count: 'Saddar • Cantt Station', img: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=300&auto=format&fit=crop&q=80' },
-            { name: 'Dubai', count: 'Business Bay • Downtown', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=300&auto=format&fit=crop&q=80' },
-            { name: 'London', count: 'Westminster • Victoria', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=300&auto=format&fit=crop&q=80' },
+            { name: 'Lahore', count: 'Gulberg • DHA • Airport', img: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=400&auto=format&fit=crop&q=80' },
+            { name: 'Karachi', count: 'Clifton • PECHS • DHA', img: 'https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=400&auto=format&fit=crop&q=80' },
+            { name: 'Islamabad', count: 'Blue Area • F-7 • Centaurus', img: 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?w=400&auto=format&fit=crop&q=80' },
+            { name: 'Rawalpindi', count: 'Saddar • Cantt Station', img: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400&auto=format&fit=crop&q=80' },
+            { name: 'Dubai', count: 'Business Bay • Downtown', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&auto=format&fit=crop&q=80' },
+            { name: 'London', count: 'Westminster • Victoria', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&auto=format&fit=crop&q=80' },
           ].map((city) => (
             <Link
               key={city.name}
